@@ -259,6 +259,7 @@ h2{font-size:78px}
 #flow .kp{font-size:23px;line-height:1.5;font-weight:600;color:rgba(255,255,255,.8)}
 #flow .fix{padding:16px 18px;border-radius:16px;background:rgba(244,63,94,.14);border:1px solid rgba(244,63,94,.45)}
 #flow .fix small{font-size:14px;font-weight:800;color:#FDA4AF}
+#flow .noqr.hasfix.both .kp{font-size:25px}#flow .noqr.hasfix.both .txt{gap:8px}#flow .noqr.hasfix.both .fix{padding:8px 18px}#flow .noqr.hasfix.both .fix p{font-size:22px}#flow .noqr.hasfix.both .fix small{font-size:14px}
 #flow .fix.mv{background:rgba(56,189,248,.13);border-color:rgba(56,189,248,.5)}#flow .fix.mv small{color:#7DD3FC}#flow .fix.mv p{color:#E0F2FE}
 #flow .nwc{font-size:13px;font-weight:800;color:#082F49;background:#7DD3FC;padding:4px 9px;border-radius:7px;letter-spacing:0}
 .pager .pg.n::after{content:"";position:absolute;right:6px;top:6px;width:7px;height:7px;border-radius:50%;background:#7DD3FC}
@@ -437,14 +438,14 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bac
   </section>
 
   <!-- 2 play -->
-  <section class="scene dark" id="s2" data-title="90분 뒤, 내 손에 남는 것" data-hint="게임 화면을 누른 뒤 방향키로 한 판 해 보세요">
-    <div class="head"><p class="eyebrow rise">말로 설명하기 전에, 한 판 먼저</p><h2 class="rise" style="--d:120;margin-top:14px">90분 뒤, 내 손에 남는 것</h2></div>
-    <div class="win darkwin gamewin rise" style="--d:250"><div class="tb"><b></b><b></b><b></b><span>step7.html · Copilot과 여덟 번 대화해서 만든 게임</span></div>
+  <section class="scene dark" id="s2" data-title="80분 뒤, 내 손에 남는 것" data-hint="게임 화면을 누른 뒤 방향키로 한 판 해 보세요">
+    <div class="head"><p class="eyebrow rise">말로 설명하기 전에, 한 판 먼저</p><h2 class="rise" style="--d:120;margin-top:14px">80분 뒤, 내 손에 남는 것</h2></div>
+    <div class="win darkwin gamewin rise" style="--d:250"><div class="tb"><b></b><b></b><b></b><span>step7.html · Copilot과 열한 번 대화해서 만든 게임</span></div>
       <iframe id="game" title="수학 생존 게임" sandbox="allow-scripts"></iframe>
       <div class="playcover" id="playcover"><button id="playbtn">▶ 여기서 한 판 하기</button></div></div>
     <div class="takes">
       <div class="take rise" style="--d:500"><div class="ic">📄</div><div><h3>HTML 파일 하나</h3><p>설치도 가입도 없이, 학생 크롬북·태블릿 브라우저에서 바로 열립니다.</p></div></div>
-      <div class="take rise" style="--d:650"><div class="ic">💬</div><div><h3>코드는 0줄</h3><p>Copilot에게 여덟 번 말을 거는 게 전부입니다.</p></div></div>
+      <div class="take rise" style="--d:650"><div class="ic">💬</div><div><h3>코드는 0줄</h3><p>Copilot에게 열한 번 말을 거는 게 전부입니다. 프롬프트 8번, 막혔을 때 다시 말하기 3번.</p></div></div>
       <div class="take rise" style="--d:800"><div class="ic">🔁</div><div><h3>문제만 바꾸면 계속</h3><p>오늘은 5학년 약분과 통분. 다음 주엔 다른 단원으로.</p></div></div>
     </div>
   </section>
@@ -505,8 +506,8 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bac
   </section>
 
   <!-- 6 layers -->
-  <section class="scene dark" id="s6" data-title="여덟 번의 대화로 완성하기" data-hint="카드를 누르거나 옆으로 밀어 넘기세요 · 빨간 점은 막혔던 단계, 파란 점은 새 채팅으로 옮기는 단계 · T 타이머">
-    <div class="head"><div><p class="eyebrow rise">미리 Copilot에서 돌려 본 결과 · 빨강은 막힌 곳, 파랑은 새 채팅</p><h2 class="rise" id="s6h" style="--d:100;margin-top:12px;font-size:68px">여덟 번의 대화로 완성</h2></div>
+  <section class="scene dark" id="s6" data-title="열한 번의 대화로 완성하기" data-hint="카드를 누르거나 옆으로 밀어 넘기세요 · 빨간 점은 막혔던 단계, 파란 점은 새 채팅으로 옮기는 단계 · T 타이머">
+    <div class="head"><div><p class="eyebrow rise">실제로 센 대화 수 · 프롬프트 8번 + 다시 말하기 3번 · 빨강은 막힌 곳</p><h2 class="rise" id="s6h" style="--d:100;margin-top:12px;font-size:68px">열한 번의 대화로 완성</h2></div>
       <div class="times rise" style="--d:250"><div><b>STEP 0–1</b>15분</div><div><b>STEP 2–4</b>35분</div><div><b>STEP 5–7</b>15분</div><div><b>교실 적용</b>10분</div><div class="xs"><b>쇼케이스</b>STEP 8–12</div></div></div>
     <div id="flow" class="rise" style="--d:300"></div>
     <div class="pager rise" style="--d:450" id="pager"></div>
@@ -887,7 +888,7 @@ addEventListener('keydown', (e) => {
     { t: '우리 반 문제로', k: '5학년 1학기 약분과 통분 10문제. 만든 뒤 정답이 하나뿐인지 꼭 검토한다.', g: '½', n: '약분과 통분 10문제 · 아직 어려움' },
     { t: '숫자로 재미 조절', k: '“쉽게 해 줘” 대신 숫자 6개만. 공격은 더 자주, 레벨업은 더 빨리.', g: '🎚️', n: '숫자 조절 후 · 문제가 자주 나옴' },
     { t: '캐릭터와 피드백', k: '이모지 캐릭터, 시작 화면, 틀리면 정답을 빨간 글씨로.', g: '🧙', n: '이모지와 시작 화면' },
-    { t: '새 채팅에서 난이도 올리기', k: '대화가 길어졌으니 코드만 들고 새 채팅으로. 보상은 작게, 몬스터는 더 자주.', g: '📈', mv: 'STEP 6 코드 복사 → 새로 만들기 → 프롬프트 붙여 넣고 그 아래에 코드 붙여 넣기', n: '여덟 번째 대화의 결과' },
+    { t: '새 채팅에서 난이도 올리기', k: '코드만 들고 새 채팅으로. 보상은 작게, 몬스터는 더 자주.', g: '📈', mv: 'STEP 6 코드 복사 → 새로 만들기 → 프롬프트 아래에 코드 붙여 넣기', fix: '코드 조각만 줌 → 수정한 전체 코드를 페이지로 만들어 줘.', n: '열한 번째 대화의 결과' },
     { x: 1, t: '터치 조이스틱', k: '왼쪽 아래 조이스틱을 끌면 이동. 태블릿·크롬북에서도 된다.', g: '🕹️', fix: '다운로드 파일로 줌 → 파일 말고 전체 코드를 페이지로 만들어 줘.', n: '조이스틱을 끌어 보세요' },
     { x: 1, t: '결과 화면', k: '버틴 시간·레벨·정답률에 틀린 문제와 내가 고른 답까지. 캡처해서 제출하는 활동으로.', g: '📊', n: 'GAME OVER 뒤 결과 화면' },
     { x: 1, t: '한 줄 해설', k: '답을 고르면 2초 해설. 정답 검토를 함께 시켰더니 답이 둘인 문제 2개를 스스로 고쳤다.', g: '💡', n: '틀려도 해설이 나와요' },
@@ -896,9 +897,9 @@ addEventListener('keydown', (e) => {
   ];
   const flow = $('#flow'), pager = $('#pager');
   const cards = ST.map((s, i) => { const d = document.createElement('div'); d.className = 'card'; d.setAttribute('role', 'button'); d.tabIndex = 0;
-    if (s.x) d.classList.add('sc'); if (s.fix || s.mv) d.classList.add('hasfix');
+    if (s.x) d.classList.add('sc'); if (s.fix || s.mv) d.classList.add('hasfix'); if (s.fix && s.mv) d.classList.add('both');
     d.innerHTML = `<p class="tag">STEP ${i}${s.x ? '<span class="shw">쇼케이스</span>' : ''}${s.fix ? '<span class="blk">막힘 1회</span>' : ''}${s.mv ? '<span class="nwc">새 채팅</span>' : ''}</p><h4>${s.t}</h4><span class="gl">${s.g}</span>
-      <div class="more"><div class="txt"><p class="kp">${s.k}</p>${s.fix ? `<div class="fix"><small>막혔을 때 보낸 문장</small><p>${s.fix}</p></div>` : ''}${s.mv ? `<div class="fix mv"><small>먼저 새 채팅으로 갈아타기</small><p>${s.mv}</p></div>` : ''}${i > 0 ? `<button class="playb" data-s="${i}">▶ STEP ${i} 게임 해 보기 <small>${s.n}</small></button>` : ''}</div>
+      <div class="more"><div class="txt"><p class="kp">${s.k}</p>${s.mv ? `<div class="fix mv"><small>먼저 새 채팅으로 갈아타기</small><p>${s.mv}</p></div>` : ''}${s.fix ? `<div class="fix"><small>막혔을 때 보낸 문장</small><p>${s.fix}</p></div>` : ''}${i > 0 ? `<button class="playb" data-s="${i}">▶ STEP ${i} 게임 해 보기 <small>${s.n}</small></button>` : ''}</div>
       ${i === 0 ? `<div class="qr"><img alt="프롬프트 페이지 QR" src="${QR[0] || ''}"><p>찍고 → 전체 복사<br>다음 단계 버튼으로 STEP 7까지</p></div>` : ''}</div>`;
     if (i > 0) d.classList.add('noqr');
     d.addEventListener('click', () => { if (!moved) select(i); }); flow.append(d); return d; });
@@ -917,7 +918,7 @@ addEventListener('keydown', (e) => {
       c.classList.toggle('sel', i === sel && Math.abs(drag) < .5); c.classList.toggle('r', o > 0.5);
     });
   }
-  function select(i) { sel = clamp(i, 0, ST.length - 1); layout(); $$('.pg', pager).forEach((b, k) => b.classList.toggle('on', k === sel)); setProg(String(sel).padStart(2, '0') + ' / ' + String(ST.length - 1).padStart(2, '0')); $('#s6h').textContent = sel >= 8 ? '다섯 번 더 말하면 이만큼' : '여덟 번의 대화로 완성'; if (typeof tFollow === 'function' && window.__timer) tFollow(); }
+  function select(i) { sel = clamp(i, 0, ST.length - 1); layout(); $$('.pg', pager).forEach((b, k) => b.classList.toggle('on', k === sel)); setProg(String(sel).padStart(2, '0') + ' / ' + String(ST.length - 1).padStart(2, '0')); $('#s6h').textContent = sel >= 8 ? '여섯 번 더 말하면 이만큼' : '열한 번의 대화로 완성'; if (typeof tFollow === 'function' && window.__timer) tFollow(); }
   let d0 = null;
   flow.addEventListener('pointerdown', (e) => { if (e.target.closest('.playb')) return; d0 = local(e, flow).x; moved = false; flow.setPointerCapture(e.pointerId); flow.classList.add('grab'); cards.forEach((c) => c.style.transitionDuration = '0s, .5s, .4s, .5s'); });
   flow.addEventListener('pointermove', (e) => { if (d0 === null) return; const dx = local(e, flow).x - d0; if (Math.abs(dx) > 6) moved = true; layout(clamp(dx / 470, -sel - .3, ST.length - 1 - sel + .3)); });
