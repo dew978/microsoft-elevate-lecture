@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>수학 생존 게임 - 1단계</title>
+<style>
+body{
+    margin:0;
+    background:#222;
+    color:white;
+    font-family:Arial,sans-serif;
+    text-align:center;
+}
+
+h1{
+    margin:10px 0;
+}
+
+#ui{
+    font-size:24px;
+    margin-bottom:10px;
+}
+
+canvas{
+    background:#111;
+    border:3px solid white;
+}
+</style>
+</head>
+<body>
+
+<h1>2D 생존 게임 - 1단계</h1>
+<div id="ui">HP: <span id="hp">100</span></div>
+
+<canvas id="game" width="800" height="500"></canvas>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+const hpText = document.getElementById("hp");
+
+let gameOver = false;
+
+const player = {
+    x: 400,
+    y: 250,
+    size: 30,
+    speed: 4,
+    hp: 100
+};
+
+const keys = {};
+
+const monster = {
+    x: -60,
+    y: 200,
+    size: 30,
+    speed: 1.5
+};
+
+function spawnMonster(){
+    const side = Math.floor(Math.random() * 4);
+
+    if(side === 0){
+        monster.x = -50;
+        monster.y = Math.random() * canvas.height;
+    }
+
+    if(side === 1){
+        monster.x = canvas.width + 50;
+        monster.y = Math.random() * canvas.height;
+    }
+
+    if(side === 2){
+        monster.x = Math.random() * canvas.width;
+        monster.y = -50;
+    }
+
+    if(side === 3){
+        monster.x = Math.random() * canvas.width;
+        monster.y = canvas.height + 50;
+    }
+}
+
+spawnMonster();
+
+window.addEventListener("keydown", e=>{
+    keys[e.key] = true;
+
+    if(gameOver && (e.key === "r" || e.key === "R")){
+        restartGame();
+    }
+});
+
+window.addEventListener("keyup", e=>{
+    keys[e.key] = false;
+});
+
+function movePlayer(){
+
+    if(keys["ArrowUp"]){
+        player.y -= player.speed;
+    }
+
+    if(keys["ArrowDown"]){
+        player.y += player.speed;
+    }
+
+    if(keys["ArrowLeft"]){
+        player.x -= player.speed;
+    }
+
+    if(keys["ArrowRight"]){
+        player.x += player.speed;
+    }
+
+    if(player.x < 0){
+        player.x = 0;
+    }
+
+    if(player.y < 0){
+        player.y = 0;
+    }
+
+    if(player.x > canvas.width - player.size){
+        player.x = canvas.width - player.size;
+    }
+
+    if(player.y > canvas.height - player.size){
+        player.y = canvas.height - player.size;
+    }
+}
+
+function moveMonster(){
+
+    const dx = player.x - monster.x;
+    const dy = player.y - monster.y;
+
+    const distance = Math.sqrt(dx * dx + dy * dy);
+
+    if(distance > 0){
+        monster.x += dx / distance * monster.speed;
+        monster.y += dy / distance * monster.speed;
+    }
+}
+
+function checkCollision(){
+
+    if(
+        player.x < monster.x + monster.size &&
+        player.x + player.size > monster.x &&
+        player.y < monster.y + monster.size &&
+        player.y + player.size > monster.y
+    ){
+        player.hp -= 0.5;
+
+        if(player.hp < 0){
+            player.hp = 0;
+        }
+
+        hpText.textContent = Math.floor(player.hp);
+
+        if(player.hp <= 0){
+            gameOver = true;
+        }
+    }
+}
+
+function drawPlayer(){
+    ctx.fillStyle = "dodgerblue";
+    ctx.fillRect(
+        player.x,
+        player.y,
+        player.size,
+        player.size
+    );
+}
+
+function drawMonster(){
+    ctx.fillStyle = "crimson";
+    ctx.fillRect(
+        monster.x,
+        monster.y,
+        monster.size,
+        monster.size
+    );
+}
+
+function drawGameOver(){
+
+    ctx.fillStyle = "rgba(0,0,0,0.7)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle = "white";
+    ctx.textAlign = "center";
+
+    ctx.font = "60px Arial";
+    ctx.fillText(
+        "GAME OVER",
+        canvas.width / 2,
+        canvas.height / 2 - 20
+    );
+
+    ctx.font = "28px Arial";
+    ctx.fillText(
+        "R 키를 눌러 재시작",
+        canvas.width / 2,
+        canvas.height / 2 + 40
+    );
+}
+
+function draw(){
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    drawPlayer();
+    drawMonster();
+
+    if(gameOver){
+        drawGameOver();
+    }
+}
+
+function restartGame(){
+
+    player.x = 400;
+    player.y = 250;
+    player.hp = 100;
+
+    hpText.textContent = player.hp;
+
+    gameOver = false;
+
+    spawnMonster();
+}
+
+function update(){
+
+    if(!gameOver){
+        movePlayer();
+        moveMonster();
+        checkCollision();
+    }
+
+    draw();
+
+    requestAnimationFrame(update);
+}
+
+update();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>수학 생존 게임</title>
+<style>
+body{margin:0;background:#222;color:#fff;font-family:sans-serif;text-align:center}
+#ui{padding:8px}
+canvas{background:#111;border:2px solid #fff}
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;justify-content:center;align-items:center;flex-direction:column;gap:10px}
+button{padding:12px 20px;font-size:18px;cursor:pointer}
+.card{width:220px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:420px}
+</style>
+</head>
+<body>
+<div id="ui">
+HP:<span id="hp">100</span>
+LV:<span id="lv">1</span>
+</div>
+<canvas id="game" width="900" height="500"></canvas>
+<div id="overlay"></div>
+<script>
+const QUESTIONS=[
+{q:'24÷6=?',c:['2','3','4','5'],a:2},
+{q:'평균이 10인 수 3개의 합은?',c:['13','20','30','40'],a:2},
+{q:'15의 약수는?',c:['4','5','8','16'],a:1},
+{q:'12×8=?',c:['86','94','96','98'],a:2},
+{q:'45+28=?',c:['71','72','73','74'],a:2},
+{q:'30의 배수는?',c:['45','50','60','75'],a:2}
+];
+
+const canvas=document.getElementById('game');
+const ctx=canvas.getContext('2d');
+const hpEl=document.getElementById('hp');
+const lvEl=document.getElementById('lv');
+const overlay=document.getElementById('overlay');
+
+let keys={},gameOver=false,paused=false,pending='';
+
+const p={x:450,y:250,s:28,spd:4,hp:100,lv:1,xp:0,next:5,dmg:1,atk:700};
+let mons=[],bullets=[],gems=[];
+let lastSpawn=0,lastAtk=0;
+
+addEventListener('keydown',e=>keys[e.key]=true);
+addEventListener('keyup',e=>keys[e.key]=false);
+
+function spawn(){
+let m={x:0,y:0,s:24,hp:3+p.lv,spd:1+Math.random()};
+let side=Math.floor(Math.random()*4);
+if(side===0){m.x=-30;m.y=Math.random()*500}
+if(side===1){m.x=930;m.y=Math.random()*500}
+if(side===2){m.x=Math.random()*900;m.y=-30}
+if(side===3){m.x=Math.random()*900;m.y=530}
+mons.push(m);
+}
+
+function d(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+
+function attack(){
+if(!mons.length)return;
+let t=mons.reduce((a,b)=>d(p,a)<d(p,b)?a:b);
+let dx=t.x-p.x,dy=t.y-p.y,len=Math.hypot(dx,dy);
+bullets.push({x:p.x,y:p.y,dx:dx/len,dy:dy/len});
+}
+
+function showCards(){
+paused=true;
+overlay.style.display='flex';
+overlay.innerHTML=`
+<h2>레벨 업!</h2>
+<button class='card' onclick="pick('dmg')">공격력 증가</button>
+<button class='card' onclick="pick('atk')">공격속도 증가</button>
+<button class='card' onclick="pick('spd')">이동속도 증가</button>`;
+}
+
+function pick(type){
+pending=type;
+let q=QUESTIONS[Math.floor(Math.random()*QUESTIONS.length)];
+overlay.innerHTML=`<h2>${q.q}</h2><div class='answers'></div>`;
+let box=overlay.querySelector('.answers');
+q.c.forEach((v,i)=>{
+let b=document.createElement('button');
+b.textContent=v;
+b.onclick=()=>answer(i,q);
+box.appendChild(b);
+});
+}
+
+function answer(i,q){
+if(i===q.a){
+if(pending==='dmg')p.dmg++;
+if(pending==='atk')p.atk=Math.max(150,p.atk-100);
+if(pending==='spd')p.spd+=1;
+}else{
+p.hp-=15;
+}
+p.lv++;
+p.xp=0;
+p.next+=5;
+lvEl.textContent=p.lv;
+hpEl.textContent=Math.max(0,Math.floor(p.hp));
+overlay.style.display='none';
+paused=false;
+}
+window.pick=pick;
+
+function loop(t){
+if(!gameOver&&!paused){
+if(keys.ArrowUp)p.y-=p.spd;
+if(keys.ArrowDown)p.y+=p.spd;
+if(keys.ArrowLeft)p.x-=p.spd;
+if(keys.ArrowRight)p.x+=p.spd;
+
+p.x=Math.max(0,Math.min(900-p.s,p.x));
+p.y=Math.max(0,Math.min(500-p.s,p.y));
+
+if(t-lastSpawn>1200){spawn();lastSpawn=t}
+if(t-lastAtk>p.atk){attack();lastAtk=t}
+
+for(let m of mons){
+let dx=p.x-m.x,dy=p.y-m.y,len=Math.hypot(dx,dy);
+m.x+=dx/len*m.spd;
+m.y+=dy/len*m.spd;
+if(Math.abs(p.x-m.x)<25&&Math.abs(p.y-m.y)<25){
+p.hp-=0.15;
+}
+}
+
+for(let b of bullets){
+b.x+=b.dx*8;
+b.y+=b.dy*8;
+for(let i=mons.length-1;i>=0;i--){
+let m=mons[i];
+if(Math.hypot(b.x-m.x,b.y-m.y)<20){
+m.hp-=p.dmg;
+b.hit=true;
+if(m.hp<=0){
+gems.push({x:m.x,y:m.y});
+mons.splice(i,1);
+}
+break;
+}
+}
+}
+
+bullets=bullets.filter(b=>!b.hit&&b.x>-50&&b.x<950&&b.y>-50&&b.y<550);
+
+for(let i=gems.length-1;i>=0;i--){
+if(Math.hypot(p.x-gems[i].x,p.y-gems[i].y)<25){
+p.xp++;
+gems.splice(i,1);
+if(p.xp>=p.next)showCards();
+}
+}
+
+if(p.hp<=0)gameOver=true;
+hpEl.textContent=Math.max(0,Math.floor(p.hp));
+}
+
+ctx.clearRect(0,0,900,500);
+ctx.fillStyle='blue';
+ctx.fillRect(p.x,p.y,p.s,p.s);
+
+ctx.fillStyle='red';
+mons.forEach(m=>ctx.fillRect(m.x,m.y,m.s,m.s));
+
+ctx.fillStyle='yellow';
+gems.forEach(g=>ctx.fillRect(g.x,g.y,10,10));
+
+ctx.fillStyle='white';
+bullets.forEach(b=>ctx.fillRect(b.x,b.y,6,6));
+
+ctx.fillStyle='gray';
+ctx.fillRect(10,10,220,12);
+ctx.fillStyle='lime';
+ctx.fillRect(10,10,220*(p.xp/p.next),12);
+
+if(gameOver){
+ctx.fillStyle='rgba(0,0,0,.8)';
+ctx.fillRect(0,0,900,500);
+ctx.fillStyle='white';
+ctx.font='50px sans-serif';
+ctx.fillText('GAME OVER',300,250);
+}
+requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
