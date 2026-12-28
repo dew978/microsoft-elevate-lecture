@@ -296,6 +296,7 @@ h2{font-size:78px}
 #flow .noqr .fix{padding:20px 24px}#flow .noqr .fix small{font-size:17px}#flow .noqr .fix p{font-size:28px;line-height:1.4}
 #flow .qr{flex:0 0 220px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
 #flow .qr img{width:210px;height:210px;border-radius:14px;background:#fff;padding:8px}
+#flow .qrlink{display:block;margin-top:26px;padding:16px 20px;border-radius:16px;background:rgba(59,130,246,.14);border:1px solid rgba(147,197,253,.45);text-decoration:none;transition:background .2s,border-color .2s}#flow .qrlink small{display:block;font-size:16px;font-weight:700;color:#93C5FD}#flow .qrlink b{display:block;margin-top:4px;font-size:24px;font-weight:800;color:#fff;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(147,197,253,.6)}#flow .qrlink:hover{background:rgba(59,130,246,.28);border-color:#93C5FD}
 #flow .qr p{font-size:15px;font-weight:700;color:rgba(255,255,255,.6);line-height:1.4}
 #flow .playb{align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;background:#fff;color:var(--ink);font-size:20px;font-weight:800;box-shadow:0 10px 24px -10px rgba(0,0,0,.6);transition:transform .2s,background .2s}
 #flow .playb:hover{transform:translateY(-2px);background:var(--amber)}
@@ -944,7 +945,7 @@ addEventListener('keydown', (e) => {
   const cards = ST.map((s, i) => { const d = document.createElement('div'); d.className = 'card'; d.setAttribute('role', 'button'); d.tabIndex = 0;
     if (s.x) d.classList.add('sc'); if (s.fix || s.mv) d.classList.add('hasfix'); if (s.fix && s.mv) d.classList.add('both');
     d.innerHTML = `<p class="tag">STEP ${i}${s.x ? '<span class="shw">쇼케이스</span>' : ''}${s.fix ? '<span class="blk">막힘 1회</span>' : ''}${s.mv ? '<span class="nwc">새 채팅</span>' : ''}</p><h4>${s.t}</h4><span class="gl">${s.g}</span>
-      <div class="more"><div class="txt"><p class="kp">${s.k}</p>${s.mv ? `<div class="fix mv"><small>먼저 새 채팅으로 갈아타기</small><p>${s.mv}</p></div>` : ''}${s.fix ? `<div class="fix"><small>막혔을 때 보낸 문장</small><p>${s.fix}</p></div>` : ''}${i > 0 ? `<button class="playb" data-s="${i}">▶ STEP ${i} 게임 해 보기 <small>${s.n}</small></button>` : ''}</div>
+      <div class="more"><div class="txt"><p class="kp">${s.k}</p>${s.mv ? `<div class="fix mv"><small>먼저 새 채팅으로 갈아타기</small><p>${s.mv}</p></div>` : ''}${s.fix ? `<div class="fix"><small>막혔을 때 보낸 문장</small><p>${s.fix}</p></div>` : ''}${i === 0 ? `<a class="qrlink" href="https://dew978.github.io/microsoft_lecture/#step0" target="_blank" rel="noopener" onclick="event.stopPropagation()" onpointerdown="event.stopPropagation()"><small>프롬프트 페이지 · 눌러서 바로 열기</small><b>dew978.github.io/microsoft_lecture ↗</b></a>` : ''}${i > 0 ? `<button class="playb" data-s="${i}">▶ STEP ${i} 게임 해 보기 <small>${s.n}</small></button>` : ''}</div>
       ${i === 0 ? `<div class="qr"><img alt="프롬프트 페이지 QR" src="${QR[0] || ''}"><p>찍고 → 전체 복사<br>다음 단계 버튼으로 STEP 7까지</p></div>` : ''}</div>`;
     if (i > 0) d.classList.add('noqr');
     d.addEventListener('click', () => { if (!moved) select(i); }); flow.append(d); return d; });
