@@ -579,13 +579,12 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bac
   </section>
 
   <!-- 8 stuck -->
-  <section class="scene dark" id="s8" data-title="막혔을 때, 이 네 문장" data-hint="카드를 누르면 노란 문장이 복사됩니다">
-    <div class="head"><p class="eyebrow rise">실습 중 언제든 이 장면으로</p><h2 class="rise" style="--d:100;margin-top:12px">막혔을 때, 이 네 문장</h2></div>
+  <section class="scene dark" id="s8" data-title="막혔을 때, 이 세 문장" data-hint="카드를 누르면 노란 문장이 복사됩니다">
+    <div class="head"><p class="eyebrow rise">실습 중 언제든 이 장면으로</p><h2 class="rise" style="--d:100;margin-top:12px">막혔을 때, 이 세 문장</h2></div>
     <div id="four">
       <button class="sc rise" style="--d:250" data-copy="페이지로 만들어 줘."><span class="done">복사됨 ✓</span><span class="n">01</span><p class="when">“너무 길어 잘릴 수 있습니다”라며 거부할 때</p><p class="say">페이지로 만들어 줘.</p><span class="from">STEP 2</span></button>
       <button class="sc rise" style="--d:350" data-copy="페이지를 실행 가능한 HTML 전체 코드로 교체해 줘. 설명 없이 코드만, 생략 없이."><span class="done">복사됨 ✓</span><span class="n">02</span><p class="when">페이지에 설명만 있고 코드가 없을 때</p><p class="say">페이지를 실행 가능한 HTML 전체 코드로 교체해 줘. 설명 없이 코드만, 생략 없이.</p><span class="from">STEP 3</span></button>
       <button class="sc rise" style="--d:450" data-copy="수정한 전체 코드를 페이지로 만들어 줘."><span class="done">복사됨 ✓</span><span class="n">03</span><p class="when">코드 조각만 주고 페이지를 안 고칠 때</p><p class="act">새 채팅을 열고 앞 단계 코드를 붙여 넣은 뒤</p><p class="say">수정한 전체 코드를 페이지로 만들어 줘.</p><span class="from">STEP 7</span></button>
-      <button class="sc rise" style="--d:550" data-copy="고쳐서 전체 코드로 줘."><span class="done">복사됨 ✓</span><span class="n">04</span><p class="when">화면이 하얗거나 아무것도 안 움직일 때</p><p class="act">F12 → Console 탭의 빨간 오류를 복사해 붙여 넣고</p><p class="say">고쳐서 전체 코드로 줘.</p><span class="from">언제든</span></button>
     </div>
   </section>
 
@@ -1104,7 +1103,7 @@ addEventListener('keydown', (e) => {
       setProg(c.querySelector('.n').textContent + ' / 04');
     });
   });
-  hooks.s8 = { enter() { setProg('04 문장'); } };
+  hooks.s8 = { enter() { setProg('03 문장'); } };
 }
 
 /* ===== 9 closing ===== */
